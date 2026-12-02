@@ -4,11 +4,13 @@ Peta dampak bencana Indonesia yang selalu menyebut asal datanya.
 
 Lentera menampilkan jumlah kejadian bencana per kabupaten/kota dari data resmi BNPB, tahun 2010 sampai 2024. Setiap angka yang tampil bisa ditelusuri sumbernya, dan data resmi tidak pernah dicampur dengan laporan warga.
 
-Proyek ini dibuat untuk MIA 2026, tim **miamiudua**, tema *Designing Digital Futures: Powering Public Transparency*.
+Proyek ini dibuat untuk **Multimedia In Action (MIA) 2026** cabang **Web In Action (WIA)** oleh tim **miamiudua** (*Muhammad Zayyan Rizka*, *Muhammad Mumtaaz Raihaan Thaariq*, dan *Muhammad Bagas Farshaldy*), dengan tema *Designing Digital Futures: Powering Public Transparency*.
+
+- **Demo:** [farshaldybagas.github.io/lentera](https://farshaldybagas.github.io/lentera/)
 
 ## Status
 
-Tahap pengerjaan berjalan. Yang sudah berfungsi:
+Fitur utama yang sudah berfungsi:
 
 - Peta 514 bentuk wilayah, 510 di antaranya berpasangan dengan data BNPB.
 - Peta bisa digeser dan diperbesar, tanpa basemap, sehingga tetap berjalan tanpa jaringan.
@@ -35,7 +37,7 @@ Tahap pengerjaan berjalan. Yang sudah berfungsi:
 - Leaflet untuk peta, tanpa basemap tile
 - Data statis hasil pipeline, bukan API saat pengguna membuka situs
 - Akun pelapor dan laporan warga memakai Supabase (Auth, tabel `laporan_warga`, dan Storage untuk foto bukti). Halaman moderator memerlukan akun dengan role `moderator`/`admin`; lihat `supabase/perbaikan-moderator.sql` untuk menaikkan role akun.
-- Vercel untuk hosting
+- GitHub Pages untuk hosting (otomatis lewat GitHub Actions di `.github/workflows/deploy-pages.yml`)
 
 ## Cara menjalankan
 
@@ -84,14 +86,18 @@ public/data/jenis-provinsi.json  sebaran jenis per provinsi, dari log kejadian
 public/geo/               batas wilayah, sudah ditempeli kode BPS
 public/fonts/             DM Sans, satu variable font, disimpan sendiri
 src/lib/data.ts           tipe, pemuat, dan skala warna
+src/lib/supabase.ts       inisialisasi klien Supabase
+src/lib/layananLaporan.ts layanan autentikasi, laporan warga, dan moderasi
 src/App.css               token warna, jarak, bayangan, dan gaya komponen
 src/App.tsx               kerangka halaman dan peralihan antarhalaman
-src/components/           satu berkas per halaman: BilahAtas, KendaliKiri,
-                          PanelRingkasan, PanelDetail, DaftarWilayah,
-                          Riwayat, DaftarKejadianJatim, DetailKejadian, LaporanWarga,
-                          TransparansiBantuan, Tentang, Moderator,
-                          BandingkanWilayah, PonselRingkasan, PonselDetail
+src/components/           komponen antarmuka per halaman: BilahAtas, KendaliKiri,
+                          PanelRingkasan, PanelDetail, PanelKartu, DaftarWilayah,
+                          Riwayat, DaftarKejadianJatim, DetailKejadian, GerbangLogin,
+                          LaporanWarga, TransparansiBantuan, Tentang, Moderator,
+                          BandingkanWilayah, PemilihTanggal, PemilihWilayah,
+                          PonselRingkasan, PonselDetail
 src/assets/icons/         ikon Lucide yang dipakai antarmuka
+supabase/                 skema database dan skrip perbaikan role moderator
 ```
 
 ## Sumber data
